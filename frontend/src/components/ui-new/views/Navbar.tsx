@@ -41,8 +41,8 @@ function NavbarIconButton({
       type="button"
       className={cn(
         'flex items-center justify-center rounded-sm',
-        'text-low hover:text-normal',
-        isActive && 'text-normal',
+        'text-blue-100 hover:text-white',
+        isActive && 'text-white',
         className
       )}
       {...props}
@@ -81,7 +81,7 @@ export function Navbar({
   const renderItem = (item: NavbarItem, key: string) => {
     // Render divider
     if (isDivider(item)) {
-      return <div key={key} className="h-4 w-px bg-border" />;
+      return <div key={key} className="h-4 w-px bg-white/20" />;
     }
 
     // Render action - derive state from action callbacks
@@ -114,7 +114,7 @@ export function Navbar({
   return (
     <nav
       className={cn(
-        'flex items-center justify-between px-base py-half bg-secondary border-b shrink-0',
+        'flex items-center justify-between px-base py-half bg-blue-600 border-b border-blue-700 shrink-0',
         className
       )}
     >
@@ -130,7 +130,7 @@ export function Navbar({
 
       {/* Center - Workspace Title */}
       <div className="flex-1 flex items-center justify-center">
-        <p className="text-base text-low truncate">{workspaceTitle}</p>
+        <p className="text-base text-white/90 truncate">{workspaceTitle}</p>
       </div>
 
       {/* Right - Diff Controls + Panel Toggles (dividers inline) */}
